@@ -1,0 +1,797 @@
+-- Create Database
+CREATE DATABASE bank_db
+
+Create Database ForDrop;
+
+-- Show Database
+Show Databases;
+
+-- Use Databases
+USE bank_db;
+
+-- Drop Database
+Drop Database ForDrop;
+
+DROP DATABASE IF EXISTS Database_230;
+
+-- Create Table
+CREATE TABLE employe(
+    emp_id INT PRIMARY key AUTO_INCREMENT,
+    fname VARCHAR(50),
+    lname VARCHAR(50),
+    age int,
+    contact_no int,
+    branch VARCHAR(100) default 'Patan'
+);
+
+-- Inssert
+INSERT INTO employe(fname,lname,age,contact_no)
+VALUES ('Ramesh', 'Pawar', 25, 1233),
+    ('Suresh', 'Patil', 30, 1500),
+    ('Amit', 'Desai', 28, 2000),
+    ('Raj', 'Sharma', 32, 2500),
+    ('Vikas', 'More', 27, 1800),
+    ('Pankaj', 'Jadhav', 35, 2700),
+    ('Neha', 'Joshi', 29, 1900),
+    ('Komal', 'Sawant', 26, 1400),
+    ('Ganesh', 'Kulkarni', 31, 2200),
+    ('Sanjay', 'Naik', 34, 2600),
+    ('Pratik', 'Gavade', 24, 1300),
+    ('Rohit', 'Ghorpade', 33, 2400),
+    ('Sneha', 'Salunkhe', 25, 1600),
+    ('Ankita', 'Patil', 28, 2100),
+    ('Umesh', 'Kadam', 36, 2800),
+    ('Ashwini', 'Dixit', 23, 1200),
+    ('Deepak', 'Chavan', 37, 2900),
+    ('Sakshi', 'Mane', 27, 1700);
+
+INSERT INTO employe(fname,lname,age,contact_no)
+VALUES ('Rancho', 'Pawar', 2500, 12334);
+
+-- Read / Print data: --
+
+-- Print specific Column 
+select emp_id from employe;
+
+select emp_id,fname from employe;
+
+-- Print all data
+select *from employe;
+
+-- Update
+Update employe
+SET fname = "Aniket"
+where emp_id = 2;
+
+-- Delete 
+Delete from employe
+where emp_id = 4;
+
+-- Delete Table
+-- If you want to delete all data from the table but keep the structure, use:
+DELETE FROM del;
+
+-- Drop Table
+-- If you want to completely remove the table from the database, use:
+Drop table del;
+
+-- Not null
+-- Default 
+-- Primary key
+-- Auto_increment
+create table tabel_null(
+    emp_no int PRIMARY key AUTO_INCREMENT,
+    item_code INT AUTO_INCREMENT,  -- Non-primary key auto-increment
+    name varchar(50) not null,
+    salary int default 5000
+)
+
+-- Alias(as)
+SELECT emp_id AS 'Employe id' FROM employe;
+
+-- Where
+SELECT *from employe
+where emp_id = 1;
+
+-- String Function and Operator.
+-- Concat
+SELECT concat('hey',' ','budy',' ','Meet',' ','you',' ','later');
+
+SELECT emp_id , concat(fname,' ',lname) AS 'Full name' FROM employe;
+
+SELECT emp_id,concat('Dr.',fname,' ',lname) AS 'Full Name' FROM employe;
+
+-- Concat_ws
+SELECT concat_ws('-',emp_id,fname,lname,age) AS 'Information' from employe;
+
+-- Substring
+SELECT substring("Hey Boy",2,5);
+   --                     /   \
+       --             first   last
+SELECT substring("Rajesh Khanna",6);         -- start = 6  , End = by default last index
+
+SELECT substring(fname,3,4) FROM employe;
+
+SELECT substring(fname,-1,-4) FROM employe;
+
+SELECT *from employe;
+
+-- Replace
+SELECT REPLACE('Hello Buddy',"Hello","Hey");       -- SELECT कीवर्ड डेटाबेसमधून डेटा मिळवण्यासाठी वापरला जातो
+
+SELECT REPLACE(emp_id,1,100) FROM employe;
+
+SELECT REPLACE(emp_id,1,'Emp') FROM employe;
+
+-- Reverse
+select Reverse("Hello")
+
+-- Remove Whitespace
+SELECT REPLACE("Hey Buddy",' ','');
+
+-- upper / ucase COMMENT
+-- lower / lcae  COMMENT
+SELECT emp_id,ucase(fname) FROM employe;
+
+SELECT emp_id,lower(fname) FROM employe;
+SELECT emp_id,lcase(fname) FROM employe;
+
+-- Character length Vs Length
+
+-- Char_length() = return number of character in sring.
+SELECT fname , char_length(fname) AS length FROM employe;
+
+SELECT *FROM employe
+WHERE char_length(fname) > 5;
+
+SELECT emp_id FROM employe
+WHERE char_length(fname) > 5;
+
+-- length() = return number of bytes of string. 
+select fname,length(fname) from employe;
+
+-- Distinct
+SELECT DISTINCT branch FROM employe;
+
+SELECT DISTINCT fname,lname FROM employe;      -- the DISTINCT keyword applies to both fname and lname together as a combination.
+----------------------------------------- 16 / 3 ---------------------------------------------------------------
+-- left COMMENT
+SELECT LEFT("ASDFGHJKL",3);
+
+Select Right("QWERTYUI",4);
+
+-- Repeat 
+Select repeat("o",5);
+
+-- Trim  :- Remove WhiteSpaces 
+Select trim("  Alright  ");
+
+-- Order By :- Used For Sorting
+Select emp_id,fname,lname from employe 
+ORDER BY fname;
+
+-- DESC :- Used For Descending Ordr. 
+SELECT emp_id,fname,lname from employe 
+ORDER BY fname DESC;
+
+-- here " 2 " is the column number.
+SELECT emp_id,fname,lname FROM employe 
+ORDER BY 2;
+
+-- like
+-- % :- Indicate tyasidela kahitari word pahijet
+SELECT *FROM employe
+WHERE lname like "%awa%";
+
+SELECT *from employe
+WHERE lname like "Pa%";
+
+SELECT *from employe
+WHERE fname like "%sh";
+
+-- Limit :- Print Minimum rows of that number.
+SELECT *from employe LIMIT 3;
+
+-- In this it print inside range of that numbers.
+SELECT *from employe LIMIT 3,3;
+
+-- Count :- Give the Total Number
+SELECT count(*) FROM employe;
+
+SELECT count(emp_id) FROM employe;
+
+SELECT count(age) FROM employe;
+
+-- Group by :- Grouping the data.
+SELECT age,count(emp_id)from employe 
+group by age;
+
+SELECT branch FROM employe 
+GROUP BY branch;
+
+SELECT branch,count(branch) FROM employe 
+GROUP BY branch;
+
+-- Max,Min
+SELECT max(age) FROM employe;
+
+SELECT min(age) FROM employe;
+
+-- SubQuery
+SELECT *from employe
+WHERE age = (SELECT max(age) from employe)
+
+-- sum and avg
+Select sum(age) from employe;
+
+Select avg(age) from employe;
+
+-- Date and Time
+CREATE TABLE Datatypes (
+    DOB DATE,
+    Class_Time TIME,
+    Da_Ti DATETIME
+);
+
+-- Insert
+Insert INTO Datatypes
+Value (curdate(),curtime(),now()),
+("2004/05/06","10:52:52","2023/11/06 11:22:36"),
+("2004-5-06","10:42:2","2024-04-06 10:52:36"),
+("2004-5-6","10:42:2","2024-4-6 10:52:36");
+
+
+Select *from Datatypes;
+
+-- day(),year(),month()
+Select day("2024/4/2");
+Select year("2024/2/2");
+Select month("2024/2/2");
+
+-- dayname(),monthname()
+Select dayname("2024/4/2");
+Select monthname("2024/2/2");
+
+-- dayofmonth() :- Print nth number respect to month.
+-- dayofweek()  :- Print nth number respect to Week.
+Select dayofmonth("2024/2/5");
+Select dayofweek("2024/2/4");
+
+
+-- Hour
+Select Hour("10:5:09")
+
+-- minute
+Select minute("23:12:2")
+
+-- Date Formating
+
+-- Date Formating()
+Select date_format(now(),"%m %a at %T");
+
+Select date_format(DOB,"%D %a at %T") from Datatypes;
+
+Select date_format(DOB,"%m / %d / %y") from Datatypes;
+
+Select date_format(Class_Time,"%H:%i") from Datatypes;
+
+-- Date Maths   :- Similar for Date,instead of date we use time.
+SELECT DATEDIFF('2024-02-11', '2024-01-10');
+
+Select date_add(DOB,interval 1 year) from Datatypes;
+
+Select date_add(DOB,interval 1 day) from Datatypes;
+
+Select date_sub(DOB,interval 1 year) from Datatypes;
+--------------------------------------------------------------------------------
+-- Timestamp
+CREATE TABLE timestaptabel (
+    text VARCHAR(150),
+    ontime DATETIME DEFAULT CURRENT_TIMESTAMP,
+    uptime DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+Insert into timestaptabel(text)
+Value ("Hi I am On Default Timestap..");
+
+Select *from timestaptabel;
+
+Update timestaptabel
+SET text = "Hi I am Updated new Default Timestap.";
+
+-- Relational Operator
+Select emp_id,fname,lname from employe
+WHERE age >= 27;
+
+Select emp_id,fname,lname from employe
+WHERE age <= 27;
+
+Select emp_id,fname,lname from employe
+WHERE age = 27;
+
+Select emp_id,fname,lname from employe
+WHERE age != 27;
+
+Select emp_id,fname,lname from employe
+WHERE age < 27;
+
+Select emp_id,fname,lname from employe
+WHERE age > 27;
+
+-- Logical Operator : AND / OR
+Select emp_id,fname from employe
+WHERE age > 10 and age < 30;
+
+Select emp_id,fname from employe
+WHERE age > 10 or age < 30;
+
+-- in :- Similar like or,Ekatari pahije tinhipaiki .
+-- not in :- similar like or
+Select *from employe
+WHERE branch in ("Patan","New York","Chicago"); 
+
+Select *from employe
+WHERE branch not in ("Patan","New York","Chicago");
+
+-- Between -> Like Range
+Select *from employe
+WHERE contact_no Between 1000 and 2000;
+
+-- Case
+SELECT fname,salary,age,
+    CASE
+        WHEN age > 18 THEN "You are Under 18"
+        WHEN age < 28 THEN "You are age is less than 28"
+        ELSE "Your age is undefined."  -- If above condition not correct
+    END AS "Age Category" -- Column Name
+FROM employe;
+
+-- is null
+Select *from Employe
+where age is null;
+
+-- Not Like
+Select *from employe
+where fname not like "R%";
+
+-- Unique
+CREATE table Uniquedata(
+    fname VARCHAR(100) Unique
+);
+
+Insert into Uniquedata
+Value(Null),(Null);
+
+Insert into Uniquedata       -- Not insert Bcz same Values.
+Value("Mahesh"),("Mahesh");
+
+Select *from Uniquedata;
+
+-- check
+CREATE table ChackTable(
+    mob VARCHAR(50) Unique check(length(mob) >= 10)
+);
+
+-- Named Constraint
+CREATE table contact(
+    name VARCHAR(50),
+    mob VARCHAR(15) Unique,Constraint mob_no_is_less_than_10_digits 
+    check(length(mob) >= 10)
+);
+
+insert into contact
+Value("Ram","1234");
+
+-- Alter :- Used For Change the structure of Table.
+ALTER table employe Add column experince VARCHAR(50);
+
+Alter table employe drop column experince;
+
+ALTER TABLE employe CHANGE contact_no Phone_no VARCHAR(20); -- Change to Column name
+
+rename table Datatypes to mydatatypes; -- change table name
+
+rename table employeedata to employe ;
+
+-- Modify column
+Alter table employe                       -- Change the Datatype.
+Modify Phone_no VARCHAR(50) default 'Unknown';
+
+Select *from employe;
+
+Alter table employe                       -- Change Column name and set not null
+change fname emp_name VARCHAR(50) not null;
+
+-- Find Constraints
+-- 1 ) Find Constraints
+Select Constraint_type,Constraint_name
+from Information_schema.table_constraints
+where table_name = "emp_name";
+
+-- 2 ) Drop constraint
+Alter table employe
+drop Constraint mob_no_is_less_than_10_digits;
+
+-- 3 ) Add Constraint
+Alter table employe
+Add constraint mob_no_is_less_than_10_digits
+check(length(Phone_no)>=10);
+
+-- foreign Key
+CREATE table table1(
+    id int AUTO_INCREMENT PRIMARY key,
+    name VARCHAR(150),
+    age int
+);
+CREATE table table2(
+    t2_id int,
+    t2_name VARCHAR(150),
+    t1_id int,
+    foreign key (t1_id) References table1(id)
+);
+
+Alter table table2   -- Change datatype
+Modify t2_id int PRIMARY key AUTO_INCREMENT;
+
+INSERT INTO table1 (name, age) 
+VALUES 
+  ("Ravi", 34),
+  ("Mahi", 23),
+  ("Ajan", 43),
+  ("Akash", 45),
+  ("Suresh", 30),
+  ("Priya", 28),
+  ("Neha", 26),
+  ("Vikram", 40),
+  ("Rohan", 35),
+  ("Anjali", 22),
+  ("Kiran", 38),
+  ("Sunita", 29),
+  ("Amit", 41),
+  ("Manoj", 33);
+
+INSERT INTO table2 (t2_name, t1_id) 
+VALUES 
+  ("Kajol", 1),
+  ("Sima", 1),
+  ("Anusaya", 2),
+  ("Saniya", 3),
+  ("Pooja", 2),
+  ("Ritika", 4),
+  ("Meera", 3),
+  ("Sneha", 5),
+  ("Jyoti", 6),
+  ("Anushka", 4),
+  ("Neelam", 5),
+  ("Bhavna", 2),
+  ("Simran", 3),
+  ("Kajal", 1);
+
+Select *from table1;
+Select *from table2;
+
+-- Cross Join  : CROSS JOIN मध्ये सर्व शक्य तितके combinations असतात (cartesian product).
+Select *from table1,table2;
+
+-- inner Join : interesection of both table
+Select *from table1
+inner Join table2
+on table1.id = table2.t1_id;
+
+-- left join :- Give all left table and right values also
+Select *from table1
+left join table2
+on table1.id = table2.t1_id;
+
+-- Right Join 
+Select *from table1
+right join table2
+on table1.id = table2.t1_id;
+
+-- On Delete Cascade :- When We Delete from the table automatically delete from referncing table.
+CREATE table table4(
+    t4_id int,
+    name VARCHAR(50),
+    age int,
+    foreign key (t4_id) References table1(id) on Delete Cascade
+);
+
+INSERT INTO table4 (t4_id, name, age)
+    (1, "Ramesh", 25),
+    (2, "Suresh", 30),
+    (3, "Amit", 28),
+    (4, "Pooja", 22),
+    (5, "Anjali", 27),
+    (6, "Vikram", 35),
+    (7, "Neha", 24),
+    (8, "Sakshi", 26),
+    (9, "Rahul", 29),
+    (10, "Manoj", 31);
+
+Select *from table1
+inner join table4
+on table1.id = table4.t4_id;
+
+Delete from table4
+where name = "Ramesh";
+
+-- Many to Many Relationship
+CREATE table students(
+    id int PRIMARY key AUTO_INCREMENT,
+    student_name VARCHAR(250)
+);
+
+CREATE table courses(
+    id int AUTO_INCREMENT PRIMARY key,
+    course_name VARCHAR(250),
+    fees int
+);
+
+CREATE table student_course(
+    student_id int,
+    course_id int,
+    foreign key (student_id) References students(id),
+    foreign key (course_id) References courses(id)
+);
+
+insert into students(student_name)
+values("Ram"),("Shyam"),("Mahesh");
+
+insert into courses(id,course_name,fees)
+values(100,"PDT",1000);
+
+insert into courses(course_name,fees)
+values("History",2030),("Marathi",2400),("Geography",4500),("DBMS",3420);
+
+Select *from students;
+Select *from courses;
+
+insert into student_course
+values(1,100),(1,102),(1,103),(2,101),(2,105),(3,106),(3,108);
+
+Select *from student_course;
+
+Select student_name,course_name from students
+join student_course 
+on student_course.student_id = students.id
+join courses 
+on student_course.course_id = courses.id;
+
+-- VIEW
+CREATE VIEW ViewTable AS
+Select student_name,course_name from students
+join student_course 
+on student_course.student_id = students.id
+join courses 
+on student_course.course_id = courses.id;
+
+Select *from ViewTable;
+
+-- For Delete 
+Drop VIEW ViewTable;
+
+-- Having Clause :- We are not use where along with group by.
+
+CREATE TABLE students_Having(
+    student_id INT PRIMARY KEY,
+    student_name VARCHAR(100),
+    fees INT
+);
+
+INSERT INTO students_Having(student_id, student_name, fees) VALUES
+(1, 'Rohan', 8000),
+(2, 'Seema', 6000),
+(3, 'Ajay', 4000),
+(4, 'Rohan', 5000),
+(5, 'Seema', 7000),
+(6, 'सीमा', 8000),
+(7, 'Rohan', 4500);
+
+
+Select *from students_Having;
+
+Select student_name,sum(fees) from students_Having
+GROUP BY student_name
+Having sum(fees) > 10000;
+
+-- Group by rollup;
+SELECT student_name, SUM(fees) AS total_fees  
+FROM students_Having 
+GROUP BY student_name WITH ROLLUP;
+
+Select ifnull(student_name,"Total"),sum(fees) as total_fees
+from students_Having
+GROUP BY student_name with rollup;
+
+-- Sorted Routine:
+-- Types:
+-- 1 Stored Procedure.
+-- 2 User Defined Function.
+
+-- 1 Stored Procedure.
+-- Drop Procedure if already exist
+
+-- 1. Delimiter म्हणजे काय?
+--   a) Delimiter म्हणजे एक विभाजक चिन्ह (separator symbol), 
+--      जो SQL स्टेटमेंट्सच्या शेवटी येतो आणि त्या स्टेटमेंटचा शेवट दर्शवतो.
+
+--2. SQL मध्ये DELIMITER ची गरज का असते?
+--   a) MySQL आणि इतर डेटाबेस इंजिन्स ; (semicolon) ला default delimiter म्हणून वापरतात.
+--      पण जेव्हा स्टोर्ड प्रोसीजर्स, फंक्शन्स किंवा ट्रिगर्स लिहितो, तेव्हा त्यांच्या ब्लॉक्समध्येही " ; " असतो, त्यामुळे MySQL गोंधळून जाऊ शकतो.
+--      त्यामुळे DELIMITER बदलून दुसरे काहीतरी ($$, //, @@ इ.) ठेवले जाते, 
+--      जेणेकरून MySQL योग्य रीतीने स्टेटमेंट्स समजून घेईल.
+
+-- Temp Changing Delimiter 
+-- Delimiter $$
+
+drop Procedure if exists procedure_name;
+
+Create Procedure procedure_name()
+begin
+    SELECT *from students_Having LIMIT 4;
+END;
+
+call procedure_name();
+
+-- IN / OUT
+drop procedure if exists procedure_INOUT;
+
+CREATE PROCEDURE procedure_INOUT(In p_name VARCHAR(50),out p_sum Decimal(10,2))
+BEGIN
+    SELECT salary into p_sum FROM employe
+    WHERE lname = p_name;
+END;
+
+-- Call prcedure
+set @emp_sum = 0;
+call procedure_INOUT("Desai",@emp_sum);
+Select @emp_sum;
+
+Select *from employe;
+
+USE bank_db;
+
+DELIMITER $$
+
+CREATE PROCEDURE procedure_INOUT(In p_name VARCHAR(50),out p_sum Decimal(10,2))
+BEGIN
+    SELECT salary into p_sum FROM employe
+    WHERE lname = p_name;
+END $$
+
+delimiter ;
+
+
+-- to call procedure we use call
+set @emp_sum =0;
+call procedure_INOUT("Brown",@emp_sum);
+Select @emp_sum;
+
+
+--------------------------------------------------------------------------------------
+-- Function 
+Delimiter $$
+
+CREATE FUNCTION get_age() RETURNS VARCHAR(50)
+DETERMINISTIC NO SQL READS SQL DATA
+
+BEGIN 
+    DECLARE v_max INT;
+    DECLARE v_name varchar(50);
+
+    SELECT MAX(age) INTO v_max FROM employe;
+    SELECT emp_name INTO v_name FROM employe 
+    WHERE age = v_max;
+    return v_name;
+
+END $$
+
+-- Call Function
+SELECT get_age();
+
+-- we pass argument then
+
+DELIMITER $$
+
+CREATE FUNCTION get_age3(p_name VARCHAR(50)) RETURNS INT
+DETERMINISTIC NO SQL READS SQL DATA
+BEGIN 
+    DECLARE v_max INT;
+
+    SELECT age INTO v_max FROM employe
+    WHERE emp_name = p_name
+    LIMIT 1;  -- जर एकापेक्षा जास्त रेकॉर्ड असतील तर फक्त पहिला घेतो.
+
+    RETURN v_max;
+END $$
+
+DELIMITER ;
+
+-- CALL
+select get_age3("Deepak");
+
+--------------------------------------------------------------------------------------------------------
+-- OVER CLAUSE (Window Function)
+-- Over Clause
+SELECT *from employe;
+
+SELECT emp_id,emp_name,branch,salary,sum(salary) OVER(order by emp_id) AS sum_salary
+FROM employe;
+
+SELECT emp_id,emp_name,branch,salary,sum(salary) OVER(order by branch) AS sum_salary
+FROM employe;
+
+SELECT emp_id,emp_name,branch,salary,sum(salary) OVER(partition by branch) AS sum_salary
+FROM employe;
+
+-- ROW_NUMBER() :- To give number to the row
+SELECT ROW_NUMBER() OVER(ORDER BY emp_name) AS row_no, emp_id, emp_name, branch 
+FROM employe;
+
+SELECT ROW_NUMBER() OVER() AS row_no, emp_id, emp_name, branch 
+FROM employe;
+
+-- Rank
+
+SELECT emp_id, emp_name, branch,age,
+       RANK() OVER(ORDER BY age) AS rank_employe 
+FROM employe;
+
+-- Dense_rank
+SELECT emp_id, emp_name, branch,age,
+       DENSE_RANK() OVER(ORDER BY age) AS rank_employe 
+FROM employe;
+
+-- lag : magach dakhavat
+SELECT emp_id,emp_name,branch,age,
+     LAG(age) OVER() AS pre_age
+FROM employe;
+
+SELECT emp_id,emp_name,branch,age,
+    age-LAG(age) OVER(order by age) AS diff_age
+FROM employe;
+
+-- lead : pudhach dakhavat
+SELECT emp_id,emp_name,branch,age,
+     LEAD(age) OVER() AS pre_age
+FROM employe;
+
+--------------------------------------------------------------------------------------------------------
+-- Trigger : INSERT,UPDATE,DELETE.
+Delimiter $$
+
+create trigger trigger_before_insert
+before insert on employe
+for each row 
+BEGIN
+    IF NEW.age < 0 THEN
+       SET NEW.age = 0;
+    END IF;
+END $$
+
+Delimiter ;
+
+SHOW TRIGGERS;
+
+INSERT INTO employe (emp_id, emp_name, age, branch, salary)  
+VALUES (100, 'Rahul', -5, 'Pune', 50000);
+
+SELECT *from employe;
+
+---------------------------------------------------------------------------------------------------------- INDEX
+
+-- INDEXING
+
+-- CREATE Index
+create index emp_index
+on employe(age,emp_id);
+
+-- Show Indexes
+show index from 
+employe from bank_db;
+
+-- Drop Index
+ALTER TABLE employe
+DROP INDEX emp_index;
+
+select *from employe;
