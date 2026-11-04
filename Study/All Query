@@ -104,7 +104,7 @@ SELECT emp_id,concat('Dr.',fname,' ',lname) AS 'Full Name' FROM employe;
 -- Concat_ws
 SELECT concat_ws('-',emp_id,fname,lname,age) AS 'Information' from employe;
 
--- Substring
+-- Substring : SUBSTRING(string, start_position, length)
 SELECT substring("Hey Boy",2,5);
    --                     /   \
        --             first   last
@@ -116,7 +116,7 @@ SELECT substring(fname,-1,-4) FROM employe;
 
 SELECT *from employe;
 
--- Replace
+-- Replace : REPLACE(string, old_value, new_value);
 SELECT REPLACE('Hello Buddy',"Hello","Hey");       -- SELECT कीवर्ड डेटाबेसमधून डेटा मिळवण्यासाठी वापरला जातो
 
 SELECT REPLACE(emp_id,1,100) FROM employe;
@@ -193,7 +193,21 @@ WHERE fname like "%sh";
 SELECT *from employe LIMIT 3;
 
 -- In this it print inside range of that numbers.
+-- LIMIT offset, row_count;
+
 SELECT *from employe LIMIT 3,3;
+
+Here:
+- First 3 → Skip the first 3 rows.
+- Second 3 → Display the next 3 rows.
+Example:
+        Row number	    Action
+        1	            Skipped
+        2	            Skipped
+        3	            Skipped
+        4	            Displayed
+        5	            Displayed
+        6	            Displayed
 
 -- Count :- Give the Total Number
 SELECT count(*) FROM employe;
