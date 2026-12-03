@@ -107,12 +107,12 @@ SELECT concat_ws('-',emp_id,fname,lname,age) AS 'Information' from employe;
 -- Substring : SUBSTRING(string, start_position, length)
 SELECT substring("Hey Boy",2,5);
    --                     /   \
-       --             first   last
+       --        first index  lenghth
 SELECT substring("Rajesh Khanna",6);         -- start = 6  , End = by default last index
 
 SELECT substring(fname,3,4) FROM employe;
 
-SELECT substring(fname,-1,-4) FROM employe;
+SELECT substring(fname,-1,4) FROM employe;
 
 SELECT *from employe;
 
@@ -130,7 +130,7 @@ select Reverse("Hello")
 SELECT REPLACE("Hey Buddy",' ','');
 
 -- upper / ucase COMMENT
--- lower / lcae  COMMENT
+-- lower / lcase  COMMENT
 SELECT emp_id,ucase(fname) FROM employe;
 
 SELECT emp_id,lower(fname) FROM employe;
