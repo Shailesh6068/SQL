@@ -725,7 +725,9 @@ DELIMITER ;
 select get_age3("Deepak");
 
 --------------------------------------------------------------------------------------------------------
--- OVER CLAUSE (Window Function)
+-- OVER CLAUSE (Window Function) : Window Function म्हणजे SQL मधील असे Function जे अनेक Rows वर Calculation करते,
+-- पण प्रत्येक Row चा स्वतंत्र Result दाखवते. म्हणजेच ते Rows एकत्र करून एकाच Row मध्ये आणत नाही.
+
 -- Over Clause
 SELECT *from employe;
 
@@ -771,6 +773,9 @@ SELECT emp_id,emp_name,branch,age,
 FROM employe;
 
 --------------------------------------------------------------------------------------------------------
+1. Trigger म्हणजे काय?
+Trigger म्हणजे Database मधील एक Special Stored Program, जो एखादी विशिष्ट घटना (Event) घडल्यावर Automatically Execute होतो.
+
 -- Trigger : INSERT,UPDATE,DELETE.
 Delimiter $$
 
