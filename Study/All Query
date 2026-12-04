@@ -608,7 +608,7 @@ Select student_name,sum(fees) from students_Having
 GROUP BY student_name
 Having sum(fees) > 10000;
 
--- Group by rollup;
+-- Group by rollup;  WITH ROLLUP, which is used with GROUP BY in MySQL to calculate subtotals and a grand total.    
 SELECT student_name, SUM(fees) AS total_fees  
 FROM students_Having 
 GROUP BY student_name WITH ROLLUP;
@@ -617,7 +617,7 @@ Select ifnull(student_name,"Total"),sum(fees) as total_fees
 from students_Having
 GROUP BY student_name with rollup;
 
--- Sorted Routine:
+-- Stored Routine: Stored Routine म्हणजे SQL statements चा एक समूह (Group), जो Database मध्ये Save करून ठेवला जातो आणि गरजेनुसार पुन्हा Execute करता येतो.
 -- Types:
 -- 1 Stored Procedure.
 -- 2 User Defined Function.
